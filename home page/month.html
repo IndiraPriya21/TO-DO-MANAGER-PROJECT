@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do Manager</title>
+  <style>
+    body {
+      background-color: white;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      width: 90%;
+      max-width: 1600px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .main-heading {
+      font-size: 28px;
+      margin-left: 15px;
+      font-family: 'Brush Script MT', cursive;
+      color: #333;
+    }
+
+    .container {
+      background-color: #ffcaaf;
+      padding: 30px;
+      border-radius: 15px;
+      height: 500px;
+      width: 90%;
+      max-width: 1600px;
+      box-sizing: border-box;
+    }
+
+    .header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .header button {
+      padding: 18px 40px;
+      margin-right: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #ddd;
+      font-size: 20px;
+      font-family: 'Brush Script MT', cursive;
+    }
+
+    .user-icon {
+      margin-right: 15px;
+      font-size: 24px;
+      font-family: Arial, sans-serif;
+    }
+    .home-button {
+            padding: 0;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .home-image {
+            margin-top: 20px;
+            width: 35px;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 4px;
+        }
+
+        .home-text {
+            font-size: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+    .months-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: flex-start;
+    }
+
+    .month-column {
+      display: flex;
+      flex-direction: column;
+      margin-right: 15px;
+    }
+
+    .month-box {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      background-color: white;
+      box-sizing: border-box;
+      font-size: 16px;
+      min-width: 150px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .month-box .task-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .month-box .task-content .priority,
+    .month-box .task-content .deadline {
+      text-align: center;
+      flex-grow: 1;
+      margin: 0 10px;
+    }
+
+    .month-box .task-buttons {
+      display: flex;
+      justify-content: flex-start;
+      margin-left: 10px;
+    }
+
+    .month-box .task-buttons button {
+      padding: 5px 10px;
+      margin-right: 10px;
+      font-size: 12px;
+    }
+
+    .month-dropdown {
+      position: relative;
+    }
+
+    .month-dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #f9f9f9;
+      min-width: 150px;
+      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+
+    .month-dropdown-content a {
+      color: black;
+      padding: 10px 15px;
+      text-decoration: none;
+      display: block;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .month-dropdown-content a:hover {
+      background-color: #ddd;
+    }
+
+    .month-dropdown:hover .month-dropdown-content {
+      display: block;
+    }
+
+    .month-column.hidden {
+      display: none;
+    }
+
+    #addTaskModal, #editTaskModal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 10% auto;
+      padding: 25px;
+      border: 1px solid #888;
+      width: 80%;
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .modal-label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    #taskInput, #monthSelect, #prioritySelect, #deadlineInput,
+    #editTaskInput, #editMonthSelect, #editPrioritySelect, #editDeadlineInput {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .timestamp {
+      font-size: 12px;
+      color: #888;
+      text-align: right;
+    }
+
+    .task-done {
+      text-decoration: line-through;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header with Home Icon and Monthly Checklist -->
+  <header>
+    <a href="home.html" class="home-button">
+        <img src="home.png" alt="Back to Home" class="home-image">
+        <span class="home-text">Back to Home</span>
+    </a>
+  </header>
+
+  <div class="container">
+    <div class="header">
+      <span class="user-icon">👤 User Name</span>
+      <div class="month-dropdown">
+        <button>Month</button>
+        <div class="month-dropdown-content">
+          <a onclick="showMonth('January')">January</a>
+          <a onclick="showMonth('February')">February</a>
+          <a onclick="showMonth('March')">March</a>
+          <a onclick="showMonth('April')">April</a>
+          <a onclick="showMonth('May')">May</a>
+          <a onclick="showMonth('June')">June</a>
+          <a onclick="showMonth('July')">July</a>
+          <a onclick="showMonth('August')">August</a>
+          <a onclick="showMonth('September')">September</a>
+          <a onclick="showMonth('October')">October</a>
+          <a onclick="showMonth('November')">November</a>
+          <a onclick="showMonth('December')">December</a>
+        </div>
+      </div>
+      <button id="addTaskButton">Add New Task</button>
+    </div>
+
+    <!-- Month Columns -->
+    <div class="months-grid">
+      <!-- Generate months dynamically -->
+      <div class="month-column" id="January"><div class="month-box">January</div></div>
+      <div class="month-column" id="February"><div class="month-box">February</div></div>
+      <div class="month-column" id="March"><div class="month-box">March</div></div>
+      <div class="month-column" id="April"><div class="month-box">April</div></div>
+      <div class="month-column" id="May"><div class="month-box">May</div></div>
+      <div class="month-column" id="June"><div class="month-box">June</div></div>
+      <div class="month-column" id="July"><div class="month-box">July</div></div>
+      <div class="month-column" id="August"><div class="month-box">August</div></div>
+      <div class="month-column" id="September"><div class="month-box">September</div></div>
+      <div class="month-column" id="October"><div class="month-box">October</div></div>
+      <div class="month-column" id="November"><div class="month-box">November</div></div>
+      <div class="month-column" id="December"><div class="month-box">December</div></div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="addTaskModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <p>Add New Task</p>
+        <label class="modal-label" for="taskInput">Task Name:</label>
+        <input type="text" id="taskInput" placeholder="Enter task">
+        <label class="modal-label" for="monthSelect">Month:</label>
+        <select id="monthSelect">
+          <option value="January">January</option>
+          <option value="February">February</option>
+          <option value="March">March</option>
+          <option value="April">April</option>
+          <option value="May">May</option>
+          <option value="June">June</option>
+          <option value="July">July</option>
+          <option value="August">August</option>
+          <option value="September">September</option>
+          <option value="October">October</option>
+          <option value="November">November</option>
+          <option value="December">December</option>
+        </select>
+        <label class="modal-label" for="prioritySelect">Priority:</label>
+        <select id="prioritySelect">
+          <option value="Top">Top</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <label class="modal-label" for="deadlineInput">Deadline:</label>
+        <input type="date" id="deadlineInput">
+        <button id="saveTask">Save Task</button>
+      </div>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="editTaskModal" class="modal">
+      <div class="modal-content">
+        <span class="close edit-close">&times;</span>
+        <p>Edit Task</p>
+        <label class="modal-label" for="editTaskInput">Task Name:</label>
+        <input type="text" id="editTaskInput">
+        <label class="modal-label" for="editMonthSelect">Month:</label>
+        <select id="editMonthSelect">
+          <option value="January">January</option>
+          <option value="February">February</option>
+          <option value="March">March</option>
+          <option value="April">April</option>
+          <option value="May">May</option>
+          <option value="June">June</option>
+          <option value="July">July</option>
+          <option value="August">August</option>
+          <option value="September">September</option>
+          <option value="October">October</option>
+          <option value="November">November</option>
+          <option value="December">December</option>
+        </select>
+        <label class="modal-label" for="editPrioritySelect">Priority:</label>
+        <select id="editPrioritySelect">
+          <option value="Top">Top</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <label class="modal-label" for="editDeadlineInput">Deadline:</label>
+        <input type="date" id="editDeadlineInput">
+        <button id="updateTask">Update Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function showMonth(monthId) {
+      document.querySelectorAll('.month-column').forEach(column => {
+        column.classList.add('hidden');
+      });
+      document.getElementById(monthId)?.classList.remove('hidden');
+    }
+
+    const modal = document.getElementById("addTaskModal");
+    const btn = document.getElementById("addTaskButton");
+    const span = document.getElementsByClassName("close")[0];
+
+    btn.onclick = () => modal.style.display = "block";
+    span.onclick = () => modal.style.display = "none";
+    window.onclick = event => { if (event.target == modal) modal.style.display = "none"; };
+
+    document.getElementById('saveTask').onclick = () => {
+      const task = document.getElementById('taskInput').value;
+      const month = document.getElementById('monthSelect').value;
+      const priority = document.getElementById('prioritySelect').value;
+      const deadline = document.getElementById('deadlineInput').value;
+      const now = new Date();
+      const timestamp = now.toLocaleString();
+
+      const monthColumn = document.getElementById(month);
+      if (task && monthColumn) {
+        const newTask = document.createElement('div');
+        newTask.classList.add('month-box');
+        newTask.innerHTML = `
+          <div class="task-content">${task}
+            <span class="priority">${priority}</span>
+            <span class="deadline">${deadline}</span>
+            <div class="task-buttons">
+              <button onclick="markDone(this.closest('.month-box'))">Mark Done</button>
+              <button onclick="deleteTask(this.closest('.month-box'))">Delete</button>
+              <button onclick="editTask(this.closest('.month-box'))">Edit</button>
+            </div>
+          </div>
+          <div class="timestamp">${timestamp}</div>`;
+        monthColumn.appendChild(newTask);
+        modal.style.display = "none";
+        document.getElementById('taskInput').value = '';
+        document.getElementById('deadlineInput').value = '';
+      }
+    };
+
+    function markDone(taskDiv) {
+      taskDiv.querySelector(".task-content").classList.toggle("task-done");
+    }
+
+    function deleteTask(taskDiv) {
+      taskDiv.remove();
+    }
+
+    let editingTask;
+    const editModal = document.getElementById("editTaskModal");
+    const editSpan = document.getElementsByClassName("edit-close")[0];
+
+    function editTask(taskDiv) {
+      editingTask = taskDiv;
+      const taskContent = taskDiv.querySelector(".task-content");
+      document.getElementById("editTaskInput").value = taskContent.childNodes[0].textContent.trim();
+      document.getElementById("editPrioritySelect").value = taskContent.querySelector(".priority").textContent.trim();
+      document.getElementById("editDeadlineInput").value = taskContent.querySelector(".deadline").textContent.trim();
+      document.getElementById("editMonthSelect").value = taskDiv.parentElement.id;
+      editModal.style.display = "block";
+    }
+
+    editSpan.onclick = () => editModal.style.display = "none";
+
+    document.getElementById("updateTask").onclick = () => {
+      if (editingTask) {
+        const newTask = document.getElementById("editTaskInput").value;
+        const newMonth = document.getElementById("editMonthSelect").value;
+        const newPriority = document.getElementById("editPrioritySelect").value;
+        const newDeadline = document.getElementById("editDeadlineInput").value;
+        const now = new Date();
+        const timestamp = now.toLocaleString();
+
+        editingTask.innerHTML = `
+          <div class="task-content">${newTask}
+            <span class="priority">${newPriority}</span>
+            <span class="deadline">${newDeadline}</span>
+            <div class="task-buttons">
+              <button onclick="markDone(this.closest('.month-box'))">Mark Done</button>
+              <button onclick="deleteTask(this.closest('.month-box'))">Delete</button>
+              <button onclick="editTask(this.closest('.month-box'))">Edit</button>
+            </div>
+          </div>
+          <div class="timestamp">${timestamp}</div>`;
+
+        if (editingTask.parentElement.id !== newMonth) {
+          document.getElementById(newMonth).appendChild(editingTask);
+        }
+
+        editModal.style.display = "none";
+        editingTask = null;
+      }
+    };
+
+    // Show only January initially
+    document.querySelectorAll('.month-column').forEach(column => {
+      column.classList.toggle('hidden', column.id !== 'January');
+    });
+  </script>
+</body>
+</html>

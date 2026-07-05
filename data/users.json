@@ -1,0 +1,22 @@
+[
+  {
+    "firstName": "John",
+    "lastName": "Doe",
+    "gender": "Male",
+    "dob": "2000-01-01",
+    "phoneNumber": "1234567890",
+    "username": "johndoe",
+    "email": "john@test.com",
+    "password": "test123"
+  },
+  {
+    "firstName": "ind",
+    "lastName": "pri",
+    "gender": "female",
+    "dob": "2026-06-29",
+    "phoneNumber": "9876541230",
+    "username": "i123",
+    "email": "i@g",
+    "password": "1234"
+  }
+]

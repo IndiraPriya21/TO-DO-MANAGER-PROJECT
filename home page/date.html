@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highlighted Background</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background-image: url('https://via.placeholder.com/1920x1080');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header, footer {
+            background-color: transparent;
+            padding: 10px;
+            text-align: center;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        header {
+            justify-content: flex-start;
+        }
+
+        footer {
+            justify-content: center;
+        }
+
+        .highlighter {
+            background-color: rgba(150, 160, 235, 0.5);
+            width: 80.33%;
+            max-width: 1200px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            position: relative;
+            padding: 60px;
+            box-sizing: border-box;
+            border-radius: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+            min-height: 80vh;
+        }
+
+        .box {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 15px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+        }
+
+        /* Column container for today's + tomorrow's goals */
+        .column-container {
+            display: flex;
+            flex-direction: column;
+            width: 48%;
+        }
+
+        /* Column container for to-do + remainders */
+        .right-column-container {
+            display: flex;
+            flex-direction: column;
+            width: 48%;
+        }
+
+        #today-goals,
+        #tomorrow-goals,
+        #todo-list,
+        #remainders {
+            width: 100%;
+        }
+
+        #today-goals {
+            height: 300px;
+        }
+
+        #tomorrow-goals {
+            height: 300px;
+            margin-bottom: 0;
+        }
+
+        #todo-list {
+            height: 510px;
+        }
+
+        #remainders {
+            height: 200px;
+        }
+
+        .home-button {
+            padding: 0;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .home-image {
+            margin-top: 50px;
+            width: 35px;
+            height: auto;
+            border-radius: 5px;
+            margin-bottom: 4px;
+        }
+
+        .home-text {
+            font-size: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .username-date-container {
+            display: flex;
+            align-items: center;
+            margin-top: 0;
+            margin-left: 0;
+            margin-bottom: 20px;
+            width: 100%;
+            justify-content: flex-start;
+            flex-direction: row;
+        }
+
+        .username {
+            margin-left: 10px;
+            margin-right: 20px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .profile-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 2px solid #ddd;
+        }
+
+        .date-button {
+            background-color: #ddd;
+            color: #333;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="home.html" class="home-button">
+            <img src="home.png" alt="Back to Home" class="home-image">
+            <span class="home-text">Back to Home</span>
+        </a>
+    </header>
+
+    <div class="highlighter">
+        <div class="username-date-container">
+            <img src="profile.jpeg" alt="Profile" class="profile-image">
+            <span class="username" id="usernameDisplay"></span>
+            <button class="date-button" id="dateButton">Date</button>
+        </div>
+
+        <!-- Left Column: Today's and Tomorrow's Goals -->
+        <div class="column-container">
+            <div class="box" id="today-goals">
+                <h2>Today's Goals</h2>
+                <hr>
+                <ul>
+                    <li>Goal 1</li>
+                    <li>Goal 2</li>
+                </ul>
+            </div>
+
+            <div class="box" id="tomorrow-goals">
+                <h2>Tomorrow's Goals</h2>
+                <hr>
+                <ul>
+                    <li>Goal 1</li>
+                    <li>Goal 2</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right Column: To-Do List and Remainders -->
+        <div class="right-column-container">
+            <div class="box" id="todo-list">
+                <h2>To-Do List</h2>
+                <hr>
+                <ul>
+                    <li>Task 1</li>
+                    <li>Task 2</li>
+                    <li>Task 3</li>
+                </ul>
+            </div>
+
+            <div class="box" id="remainders">
+                <h2>Remainders</h2>
+                <hr>
+                <ul>
+                    <li>Reminder 1</li>
+                    <li>Reminder 2</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+    </footer>
+
+    <script>
+        document.getElementById('dateButton').addEventListener('click', function () {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            alert(now.toLocaleDateString(undefined, options));
+        });
+
+        const usernames = ["TechGuru42", "CodeNinja88", "WebWizard23", "PixelPioneer", "DataDynamo", "LogicLeap", "SyntaxSlayer", "ByteBuilder", "DebugDealer", "JavaJedi"];
+        const randomUsername = usernames[Math.floor(Math.random() * usernames.length)];
+        document.getElementById("usernameDisplay").textContent = "Username: " + randomUsername;
+    </script>
+</body>
+</html>
